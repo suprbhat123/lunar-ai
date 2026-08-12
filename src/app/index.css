@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────
+   LUNAR AI · SIH1519 · Global Styles
+   Mission-control dark theme
+   ────────────────────────────────────────────────── */
+
+:root {
+  /* Background layers */
+  --color-bg-base:    #080c10;
+  --color-bg-panel:   #0d1318;
+  --color-bg-raised:  #111820;
+  --color-bg-hover:   #16202a;
+
+  /* Borders */
+  --color-border:     #1e2d3d;
+  --color-border-dim: #141e28;
+
+  /* Accent – lunar blue */
+  --color-accent:     #3b9eff;
+  --color-accent-dim: #1a4a7a;
+  --color-accent-glow:#3b9eff30;
+
+  /* Status colours */
+  --color-ok:         #22c55e;
+  --color-warn:       #f59e0b;
+  --color-danger:     #ef4444;
+  --color-inactive:   #4b6070;
+
+  /* Text */
+  --color-text-primary:   #e2eaf2;
+  --color-text-secondary: #8ba3bb;
+  --color-text-muted:     #4b6070;
+  --color-text-label:     #637d94;
+
+  /* Terrain heatmap stops (cold → hot) */
+  --hm-0: #0a1628;
+  --hm-1: #0e3255;
+  --hm-2: #1a5c8a;
+  --hm-3: #2e88b8;
+  --hm-4: #52aad4;
+  --hm-5: #7ac4e0;
+  --hm-6: #a8d8ea;
+  --hm-7: #d4eef7;
+  --hm-8: #f0e6c0;
+  --hm-9: #e8b860;
+  --hm-10:#c8742a;
+  --hm-11:#a03010;
+
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--color-bg-base);
+  color: var(--color-text-primary);
+  overflow: hidden;
+}
+
+/* Monospace for data/coordinates */
+.mono {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* Thin scrollbar for overflow panels */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--color-bg-base); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-accent-dim); }
+
+/* Panel card */
+.panel {
+  background: var(--color-bg-panel);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+}
+
+/* Label tag (uppercase small caps) */
+.label-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-label);
+}
+
+/* Accent button */
+.btn-primary {
+  background: var(--color-accent);
+  color: #000;
+  border: none;
+  border-radius: 3px;
+  padding: 8px 18px;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.btn-primary:hover { opacity: 0.85; }
+.btn-primary:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* Ghost button */
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  padding: 7px 16px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.btn-ghost:hover {
+  border-color: var(--color-accent-dim);
+  color: var(--color-accent);
+}
+
+/* Divider */
+.divider {
+  border: none;
+  border-top: 1px solid var(--color-border-dim);
+}
+
+/* Status dot */
+.dot-ok     { color: var(--color-ok); }
+.dot-warn   { color: var(--color-warn); }
+.dot-danger { color: var(--color-danger); }
+
+/* Canvas container */
+.canvas-container {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: #040810;
+}
